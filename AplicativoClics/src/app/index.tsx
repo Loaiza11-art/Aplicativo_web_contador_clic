@@ -1,71 +1,52 @@
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  ScrollView,
-  StyleSheet,
-} from "react-native";
+import { useState } from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-interface RegistroClic {
+type Registro = {
   id: number;
   numero: number;
   hora: string;
-}
+};
 
 export default function App() {
   const [contador, setContador] = useState<number>(0);
-  const [registros, setRegistros] = useState<RegistroClic[]>([]);
+  const [registros, setRegistros] = useState<Registro[]>([]);
 
   const incrementarContador = () => {
     const nuevoNumero = contador + 1;
-    const horaActual = new Date().toLocaleTimeString();
-
     setContador(nuevoNumero);
-    setRegistros((prev) => [
-      ...prev,
-      { id: Date.now() + nuevoNumero, numero: nuevoNumero, hora: horaActual },
+
+    const nuevoRegistro: Registro = {
+      id: Date.now() + nuevoNumero,
+      numero: nuevoNumero,
+      hora: new Date().toLocaleTimeString("es-CO"),
+    };
+
+    setRegistros((registrosActuales) => [
+      ...registrosActuales,
+      nuevoRegistro,
     ]);
   };
 
   return (
     <View style={estilos.body}>
-      <Text>Contador de Clics</Text>
-      <Text style={estilos.counterBox}>{contador}</Text>
+      <Text>Contador de clics</Text>
+      <Text style={estilos.contador}>{contador}</Text>
 
-      {/* Botón disparador de eventos */}
-      <TouchableOpacity
-        style={estilos.btnClick}
-        onPress={incrementarContador}
-      >
-        <Text style={estilos.btnText}>¡Haz Clic Aquí!</Text>
+      <TouchableOpacity style={estilos.btnClick} onPress={incrementarContador}>
+        <Text style={estilos.btnText}>¡Haz clic aquí!</Text>
       </TouchableOpacity>
 
-      {/* Tabla de registros */}
       <View style={estilos.tableContainer}>
-        {/* Cabecera de la tabla */}
         <View style={estilos.tableHeader}>
-          <Text style={[estilos.th, estilos.cellNumero]}>Nº Clic</Text>
-          <Text style={[estilos.th, estilos.cellHora]}>Hora</Text>
+          <Text style={estilos.th}>Nº Clic</Text>
+          <Text style={estilos.th}>Hora</Text>
         </View>
-
-        {/* Cuerpo de la tabla con scroll */}
-        <ScrollView style={estilos.tableBody}>
-          {registros.map((item, index) => (
-            <View
-              key={item.id}
-              style={[
-                estilos.tr,
-                index % 2 === 0 ? estilos.trEven : undefined,
-              ]}
-            >
-              <Text style={[estilos.td, estilos.cellNumero]}>
-                {item.numero}
-              </Text>
-              <Text style={[estilos.td, estilos.cellHora]}>{item.hora}</Text>
-            </View>
-          ))}
-        </ScrollView>
+        {registros.map((item) => (
+          <View key={item.id} style={estilos.tr}>
+            <Text style={estilos.td}>{item.numero}</Text>
+            <Text style={estilos.td}>{item.hora}</Text>
+          </View>
+        ))}
       </View>
     </View>
   );
@@ -74,33 +55,35 @@ export default function App() {
 const estilos = StyleSheet.create({
   body: {
     flex: 1,
-    backgroundColor: "#f4f7f6",
+    backgroundColor: "rgb(241, 240, 240)",
+    justifyContent: "center",
+    alignItems: "center",
     padding: 20,
-    paddingTop: 50,
   },
-  counterBox: {
+  contador: {
+    color: "#375264",
     fontSize: 36,
     fontWeight: "bold",
-    textAlign: "center",
     marginBottom: 16,
-    color: "#222",
   },
   btnClick: {
-    backgroundColor: "#007bff",
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    alignItems: "center",
+    backgroundColor: "#77c6da",
+    paddingVertical: 9,
+    paddingHorizontal: 22,
+    borderRadius: 5,
     marginBottom: 20,
+    alignItems: "center",
   },
   btnText: {
     color: "#ffffff",
-    fontSize: 16,
-    fontWeight: "600",
+    fontSize: 14,
+    fontWeight: "bold",
   },
   tableContainer: {
-    backgroundColor: "#ffffff",
-    borderRadius: 8,
+    width: "100%",
+    borderWidth: 1,
+    borderColor: "#e0e0e0",
+    borderRadius: 6,
     overflow: "hidden",
   },
   tableHeader: {
@@ -110,34 +93,26 @@ const estilos = StyleSheet.create({
     borderBottomColor: "#e0e0e0",
   },
   th: {
-    color: "#7f8c8d",
-    fontWeight: "600",
-    fontSize: 14,
+    flex: 1,
+    color: "#777777",
+    fontSize: 12,
+    fontWeight: "bold",
     padding: 10,
     textAlign: "center",
   },
-  cellNumero: {
-    flex: 1,
-  },
-  cellHora: {
-    flex: 1.5,
-  },
-  tableBody: {
-    maxHeight: 170,
-  },
   tr: {
     flexDirection: "row",
-    borderBottomWidth: 1,
-    borderBottomColor: "#e0e0e0",
     backgroundColor: "#ffffff",
-  },
-  trEven: {
-    backgroundColor: "#fafafa",
+    borderBottomWidth: 1,
+    borderBottomColor: "#e5e5e5",
   },
   td: {
-    color: "#333333",
-    fontSize: 14,
+    flex: 1,
+    color: "#555555",
+    fontSize: 13,
     padding: 10,
     textAlign: "center",
   },
 });
+
+
