@@ -29,17 +29,19 @@ export default function App() {
 
   return (
     <View style={estilos.body}>
+      <View style={estilos.tarjeta}> 
       <Text style={estilos.titulo}>Actividad con el DOM</Text>
       <Text style={estilos.descripcion}>
       Haz clic en el boton para incrementar el contador y registra la hora exacta
       del envento en la tabla.
     </Text>
+  
       <Text style={estilos.contador}>{contador}</Text>
 
       <TouchableOpacity style={estilos.btnClick} onPress={incrementarContador}>
         <Text style={estilos.btnText}>¡Haz clic aquí!</Text>
       </TouchableOpacity>
-
+      
       
       <View style={estilos.tableContainer}>
         <View style={estilos.tableHeader}>
@@ -63,10 +65,25 @@ export default function App() {
           </ScrollView>
       </View>
     </View>
+  </View>
   );
 }
 
 const estilos = StyleSheet.create({
+
+  tarjeta: {
+  width: "100%",
+  maxWidth: 423,
+  backgroundColor: "#ffffff",
+  padding: 24,
+  borderRadius: 16,
+  alignItems: "center",
+  shadowColor: "#000000",
+  shadowOffset: { width: 0, height: 4 },
+  shadowOpacity: 0.1,
+  shadowRadius: 15,
+  elevation: 5,
+},
 
   titulo: {
   color: "#022344",
