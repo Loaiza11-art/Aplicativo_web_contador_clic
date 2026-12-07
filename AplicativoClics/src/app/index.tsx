@@ -29,7 +29,11 @@ export default function App() {
 
   return (
     <View style={estilos.body}>
-      <Text>Contador de clics</Text>
+      <Text style={estilos.titulo}>Actividad con el DOM</Text>
+      <Text style={estilos.descripcion}>
+      Haz clic en el boton para incrementar el contador y registra la hora exacta
+      del envento en la tabla.
+    </Text>
       <Text style={estilos.contador}>{contador}</Text>
 
       <TouchableOpacity style={estilos.btnClick} onPress={incrementarContador}>
@@ -63,6 +67,21 @@ export default function App() {
 }
 
 const estilos = StyleSheet.create({
+
+  titulo: {
+  color: "#022344",
+  fontSize: 28,
+  fontWeight: "bold",
+  marginBottom: 10,
+  textAlign: "center",
+},
+descripcion: {
+  color: "#464545",
+  fontSize: 15,
+  lineHeight: 18,
+  marginBottom: 17,
+  textAlign: "center",
+},
 
   tableBody: {
   maxHeight: 170,
