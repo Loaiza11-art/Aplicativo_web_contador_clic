@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View, ScrollView } from "react-native";
 
 type Registro = {
   id: number;
@@ -36,23 +36,41 @@ export default function App() {
         <Text style={estilos.btnText}>¡Haz clic aquí!</Text>
       </TouchableOpacity>
 
+      
       <View style={estilos.tableContainer}>
         <View style={estilos.tableHeader}>
           <Text style={estilos.th}>Nº Clic</Text>
           <Text style={estilos.th}>Hora</Text>
         </View>
-        {registros.map((item) => (
-          <View key={item.id} style={estilos.tr}>
-            <Text style={estilos.td}>{item.numero}</Text>
-            <Text style={estilos.td}>{item.hora}</Text>
-          </View>
-        ))}
+        
+          <ScrollView style={estilos.tableBody}>
+    {registros.map((item, index) => (
+      <View
+        key={item.id}
+        style={[
+          estilos.tr,
+          index % 2 === 0 ? estilos.trEven : undefined,
+        ]}
+      >
+        <Text style={estilos.td}>{item.numero}</Text>
+        <Text style={estilos.td}>{item.hora}</Text>
+      </View>
+    ))}
+          </ScrollView>
       </View>
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
+
+  tableBody: {
+  maxHeight: 170,
+  },
+  trEven: {
+  backgroundColor: "#eae7e7",
+  },
+
   body: {
     flex: 1,
     backgroundColor: "rgb(241, 240, 240)",
