@@ -1,98 +1,143 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  StyleSheet,
+} from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+interface RegistroClic {
+  id: number;
+  numero: number;
+  hora: string;
+}
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function App() {
+  const [contador, setContador] = useState<number>(0);
+  const [registros, setRegistros] = useState<RegistroClic[]>([]);
+
+  const incrementarContador = () => {
+    const nuevoNumero = contador + 1;
+    const horaActual = new Date().toLocaleTimeString();
+
+    setContador(nuevoNumero);
+    setRegistros((prev) => [
+      ...prev,
+      { id: Date.now() + nuevoNumero, numero: nuevoNumero, hora: horaActual },
+    ]);
+  };
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <View style={estilos.body}>
+      <Text>Contador de Clics</Text>
+      <Text style={estilos.counterBox}>{contador}</Text>
+
+      {/* Botón disparador de eventos */}
+      <TouchableOpacity
+        style={estilos.btnClick}
+        onPress={incrementarContador}
+      >
+        <Text style={estilos.btnText}>¡Haz Clic Aquí!</Text>
+      </TouchableOpacity>
+
+      {/* Tabla de registros */}
+      <View style={estilos.tableContainer}>
+        {/* Cabecera de la tabla */}
+        <View style={estilos.tableHeader}>
+          <Text style={[estilos.th, estilos.cellNumero]}>Nº Clic</Text>
+          <Text style={[estilos.th, estilos.cellHora]}>Hora</Text>
+        </View>
+
+        {/* Cuerpo de la tabla con scroll */}
+        <ScrollView style={estilos.tableBody}>
+          {registros.map((item, index) => (
+            <View
+              key={item.id}
+              style={[
+                estilos.tr,
+                index % 2 === 0 ? estilos.trEven : undefined,
+              ]}
+            >
+              <Text style={[estilos.td, estilos.cellNumero]}>
+                {item.numero}
+              </Text>
+              <Text style={[estilos.td, estilos.cellHora]}>{item.hora}</Text>
+            </View>
+          ))}
+        </ScrollView>
+      </View>
+    </View>
   );
 }
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
+const estilos = StyleSheet.create({
+  body: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#f4f7f6",
+    padding: 20,
+    paddingTop: 50,
   },
-  safeArea: {
+  counterBox: {
+    fontSize: 36,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 16,
+    color: "#222",
+  },
+  btnClick: {
+    backgroundColor: "#007bff",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    alignItems: "center",
+    marginBottom: 20,
+  },
+  btnText: {
+    color: "#ffffff",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  tableContainer: {
+    backgroundColor: "#ffffff",
+    borderRadius: 8,
+    overflow: "hidden",
+  },
+  tableHeader: {
+    flexDirection: "row",
+    backgroundColor: "#f8f9fa",
+    borderBottomWidth: 1,
+    borderBottomColor: "#e0e0e0",
+  },
+  th: {
+    color: "#7f8c8d",
+    fontWeight: "600",
+    fontSize: 14,
+    padding: 10,
+    textAlign: "center",
+  },
+  cellNumero: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  cellHora: {
+    flex: 1.5,
   },
-  title: {
-    textAlign: 'center',
+  tableBody: {
+    maxHeight: 170,
   },
-  code: {
-    textTransform: 'uppercase',
+  tr: {
+    flexDirection: "row",
+    borderBottomWidth: 1,
+    borderBottomColor: "#e0e0e0",
+    backgroundColor: "#ffffff",
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  trEven: {
+    backgroundColor: "#fafafa",
+  },
+  td: {
+    color: "#333333",
+    fontSize: 14,
+    padding: 10,
+    textAlign: "center",
   },
 });
