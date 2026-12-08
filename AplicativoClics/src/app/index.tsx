@@ -6,7 +6,6 @@ type Registro = {
   numero: number;
   hora: string;
 };
-
 export default function App() {
   const [contador, setContador] = useState<number>(0);
   const [registros, setRegistros] = useState<Registro[]>([]);
@@ -27,49 +26,68 @@ export default function App() {
     ]);
   };
 
+  const reiniciarContador = () => {
+    setContador(0);
+    setRegistros([]);
+  };
+
   return (
     <View style={estilos.body}>
-      <View style={estilos.tarjeta}> 
-      <Text style={estilos.titulo}>Actividad con el DOM</Text>
-      <Text style={estilos.descripcion}>
-      Haz clic en el boton para incrementar el contador y registra la hora exacta
-      del envento en la tabla.
-    </Text>
-  
-      <Text style={estilos.contador}>{contador}</Text>
+      <View style={estilos.tarjeta}>
+        <Text style={estilos.titulo}>Actividad con el DOM</Text>
+        <Text style={estilos.descripcion}>
+          Haz clic en el boton para incrementar el contador y registra la hora
+          exacta del envento en la tabla.
+        </Text>
 
-      <TouchableOpacity style={estilos.btnClick} onPress={incrementarContador}>
-        <Text style={estilos.btnText}>¡Haz clic aquí!</Text>
-      </TouchableOpacity>
-      
-      
-      <View style={estilos.tableContainer}>
-        <View style={estilos.tableHeader}>
-          <Text style={estilos.th}>Nº Clic</Text>
-          <Text style={estilos.th}>Hora</Text>
-        </View>
-        
+        <Text style={estilos.contador}>{contador}</Text>
+
+        <TouchableOpacity style={estilos.btnClick} onPress={incrementarContador}>
+          <Text style={estilos.btnText}>¡Haz clic aquí!</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={estilos.btnReiniciar}
+          onPress={reiniciarContador}
+        >
+          <Text style={estilos.btnText}>Reiniciar contador</Text>
+        </TouchableOpacity>
+
+        <View style={estilos.tableContainer}>
+          <View style={estilos.tableHeader}>
+            <Text style={estilos.th}>Nº Clic</Text>
+            <Text style={estilos.th}>Hora</Text>
+          </View>
+
           <ScrollView style={estilos.tableBody}>
-    {registros.map((item, index) => (
-      <View
-        key={item.id}
-        style={[
-          estilos.tr,
-          index % 2 === 0 ? estilos.trEven : undefined,
-        ]}
-      >
-        <Text style={estilos.td}>{item.numero}</Text>
-        <Text style={estilos.td}>{item.hora}</Text>
-      </View>
-    ))}
+            {registros.map((item, index) => (
+              <View
+                key={item.id}
+                style={[
+                  estilos.tr,
+                  index % 2 === 0 ? estilos.trEven : undefined,
+                ]}
+              >
+                <Text style={estilos.td}>{item.numero}</Text>
+                <Text style={estilos.td}>{item.hora}</Text>
+              </View>
+            ))}
           </ScrollView>
+        </View>
       </View>
     </View>
-  </View>
   );
 }
 
 const estilos = StyleSheet.create({
+
+  btnReiniciar: {
+  backgroundColor: "#b34637",
+  paddingVertical: 9,
+  paddingHorizontal: 22,
+  borderRadius: 5,
+  marginBottom: 20,
+  alignItems: "center",
+},
 
   tarjeta: {
   width: "100%",
@@ -121,7 +139,7 @@ descripcion: {
     marginBottom: 16,
   },
   btnClick: {
-    backgroundColor: "#77c6da",
+    backgroundColor: "#90c9f5",
     paddingVertical: 9,
     paddingHorizontal: 22,
     borderRadius: 5,
@@ -168,5 +186,3 @@ descripcion: {
     textAlign: "center",
   },
 });
-
-
