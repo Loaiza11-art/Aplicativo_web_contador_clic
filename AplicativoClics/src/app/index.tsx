@@ -40,7 +40,9 @@ export default function App() {
           exacta del envento en la tabla.
         </Text>
 
-        <Text style={estilos.contador}>{contador}</Text>
+        
+        <Text style={[estilos.contador, contador > 10 ? estilos.contadorAlto : undefined,]}>{contador}</Text>
+
 
         <TouchableOpacity style={estilos.btnClick} onPress={incrementarContador}>
           <Text style={estilos.btnText}>¡Haz clic aquí!</Text>
@@ -79,6 +81,10 @@ export default function App() {
 }
 
 const estilos = StyleSheet.create({
+
+  contadorAlto: {
+  color: "#e73c3c",
+},
 
   btnReiniciar: {
   backgroundColor: "#b34637",
