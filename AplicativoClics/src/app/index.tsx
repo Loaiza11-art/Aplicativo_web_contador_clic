@@ -42,7 +42,7 @@ export default function App() {
 
         
         <Text style={[estilos.contador, contador > 10 ? estilos.contadorAlto : undefined,]}>{contador}</Text>
-
+        {contador > 10 && (<Text style={estilos.mensaje}>¡Has superado los 10 clics!</Text>)}
 
         <TouchableOpacity style={estilos.btnClick} onPress={incrementarContador}>
           <Text style={estilos.btnText}>¡Haz clic aquí!</Text>
@@ -81,6 +81,14 @@ export default function App() {
 }
 
 const estilos = StyleSheet.create({
+
+  mensaje: {
+  color: "#ff7f71",
+  fontSize: 14,
+  fontWeight: "bold",
+  marginBottom: 15,
+  textAlign: "center",
+},
 
   contadorAlto: {
   color: "#e73c3c",
